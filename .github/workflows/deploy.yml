@@ -35,7 +35,7 @@ jobs:
           protocol: 'ftp'
           port: 21
           local-dir: ./
-          server-dir: domains/rockae.com/public_html/funnel_app/
+          server-dir: domains/rockae.com/public_html/sales.rockae.com/
           log-level: verbose
           exclude: |
             **/.git*
