@@ -1,7 +1,7 @@
 /* Configuration — swap before going live */
 const VIDEO_SRC = "Uzm6KD0iyGI";
 const APPS_SCRIPT_URL =
-  "PASTE_YOUR_DEPLOYED_APPS_SCRIPT_WEB_APP_URL_HERE";
+  "https://script.google.com/macros/s/AKfycbxqUzedPWSnMV4AlHP7vPzjPNkOqeCfU2x3nqmNM1yJ2wnJPMdU81OcjLJ0EUbAPCrcLw/exec";
 const GATE_TIME_SECONDS = 90;
 
 const els = {
