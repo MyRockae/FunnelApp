@@ -398,6 +398,240 @@ body.video-locked #playerMount video {
   margin-top: 30px;
 }
 
+.section-heading {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.35;
+  color: #fff;
+  margin-bottom: 18px;
+  max-width: 520px;
+}
+
+/* Email capture + MailerLite embed */
+.email-capture {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 32px;
+  text-align: center;
+}
+
+.email-capture .ml-form-embedContent {
+  display: none;
+}
+
+.email-capture .ml-form-embedContainer {
+  box-sizing: border-box;
+  display: table;
+  margin: 0 auto;
+  position: static;
+  width: 100% !important;
+}
+
+.email-capture .ml-form-embedWrapper {
+  background: rgba(83, 74, 183, 0.12);
+  border: 1px solid rgba(127, 119, 221, 0.3);
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: inline-block !important;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+}
+
+.email-capture .ml-form-embedBody {
+  padding: 20px 20px 16px;
+}
+
+.email-capture .ml-form-fieldRow input {
+  width: 100%;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--near-white);
+  background: rgba(238, 237, 254, 0.06);
+  border: 1px solid rgba(127, 119, 221, 0.4);
+  border-radius: 12px;
+  padding: 14px 16px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.email-capture .ml-form-fieldRow input::placeholder {
+  color: var(--muted);
+}
+
+.email-capture .ml-form-fieldRow input:focus {
+  border-color: var(--purple-lt);
+  box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.25);
+}
+
+.email-capture .ml-form-embedSubmit {
+  margin: 16px 0 0;
+  float: none;
+  width: 100%;
+}
+
+.email-capture .ml-form-embedSubmit button.primary {
+  width: 100%;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--gold);
+  border: 0;
+  border-radius: 12px;
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.email-capture .ml-form-embedSubmit button.primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.email-capture .ml-form-successBody {
+  padding: 24px 20px;
+}
+
+.email-capture .ml-form-successContent h4 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.email-capture .ml-form-successContent p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: var(--muted-dark);
+}
+
+.email-capture .ml-error input {
+  border-color: #ffb0a8 !important;
+}
+
+.email-capture .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.email-capture .ml-form-embedSubmitLoad {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+.email-capture .ml-form-embedSubmitLoad:after {
+  content: " ";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 1px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  border-color: #ffffff #ffffff #ffffff transparent;
+  animation: ml-form-embedSubmitLoad 1.2s linear infinite;
+}
+
+@keyframes ml-form-embedSubmitLoad {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Webinar block */
+.webinar-block {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 36px;
+  text-align: center;
+  background: rgba(83, 74, 183, 0.18);
+  border: 1px solid rgba(127, 119, 221, 0.3);
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+
+.webinar-datetime {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-dark);
+  margin-bottom: 22px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.countdown-unit {
+  flex: 1;
+  max-width: 88px;
+  background: rgba(238, 237, 254, 0.045);
+  border: 1px solid rgba(127, 119, 221, 0.22);
+  border-radius: 14px;
+  padding: 16px 8px;
+}
+
+.countdown-num {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-top: 6px;
+}
+
+.webinar-status {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.webinar-block .webinar-join {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.webinar-block .webinar-join.is-muted {
+  opacity: 0.65;
+}
+
+.webinar-block.is-live .webinar-join {
+  animation: pulse 2.2s infinite;
+}
+
+.webinar-block.is-ended .countdown,
+.webinar-block.is-live .countdown {
+  display: none;
+}
+
 .stats {
   display: flex;
   justify-content: center;
@@ -468,6 +702,26 @@ body.video-locked #playerMount video {
   .play-btn svg {
     width: 26px;
     height: 26px;
+  }
+
+  .section-heading {
+    font-size: 19px;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .countdown-unit {
+    padding: 12px 6px;
+  }
+
+  .countdown-num {
+    font-size: 22px;
+  }
+
+  .webinar-block {
+    padding: 22px 16px;
   }
 }
 

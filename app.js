@@ -3,6 +3,9 @@ const VIDEO_SRC = "Uzm6KD0iyGI";
 const APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxqUzedPWSnMV4AlHP7vPzjPNkOqeCfU2x3nqmNM1yJ2wnJPMdU81OcjLJ0EUbAPCrcLw/exec";
 const GATE_TIME_SECONDS = 90;
+const WEBINAR_START = "2026-08-22T11:00:00+01:00";
+const WEBINAR_END = "2026-08-22T13:00:00+01:00";
+const WEBINAR_TZ_FALLBACK = "Africa/Lagos";
 
 const els = {
   cover: document.getElementById("videoCover"),
@@ -372,3 +375,106 @@ els.watchAgain.addEventListener("click", () => {
   player.seek(0);
   player.play();
 });
+
+function getDisplayTimezone() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz) return tz;
+  } catch (_) {
+    /* fall through */
+  }
+  return WEBINAR_TZ_FALLBACK;
+}
+
+function formatWebinarDatetime(start, end, timeZone) {
+  const dateFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+  });
+  const timeFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  const datePart = dateFmt.format(start);
+  const startTime = timeFmt.format(start);
+  const endTime = timeFmt.format(end);
+
+  return `${datePart} · ${startTime} – ${endTime} (your local time)`;
+}
+
+function padCountdown(n) {
+  return String(n).padStart(2, "0");
+}
+
+function initWebinarCountdown() {
+  const datetimeEl = document.getElementById("webinarDatetime");
+  const countdownEl = document.getElementById("webinarCountdown");
+  const statusEl = document.getElementById("webinarStatus");
+  const joinBtn = document.getElementById("webinarJoinBtn");
+  const blockEl = document.querySelector(".webinar-block");
+
+  if (!datetimeEl || !countdownEl || !blockEl) return;
+
+  const start = new Date(WEBINAR_START);
+  const end = new Date(WEBINAR_END);
+  const timeZone = getDisplayTimezone();
+
+  datetimeEl.textContent = formatWebinarDatetime(start, end, timeZone);
+
+  const cdDays = document.getElementById("cdDays");
+  const cdHours = document.getElementById("cdHours");
+  const cdMinutes = document.getElementById("cdMinutes");
+  const cdSeconds = document.getElementById("cdSeconds");
+
+  function tick() {
+    const now = Date.now();
+
+    if (now >= end.getTime()) {
+      blockEl.classList.add("is-ended");
+      blockEl.classList.remove("is-live");
+      countdownEl.hidden = true;
+      statusEl.hidden = false;
+      statusEl.textContent = "This webinar has ended.";
+      joinBtn.hidden = true;
+      return;
+    }
+
+    if (now >= start.getTime()) {
+      blockEl.classList.add("is-live");
+      blockEl.classList.remove("is-ended");
+      countdownEl.hidden = true;
+      statusEl.hidden = false;
+      statusEl.textContent = "Live now";
+      joinBtn.hidden = false;
+      joinBtn.classList.remove("is-muted");
+      return;
+    }
+
+    blockEl.classList.remove("is-live", "is-ended");
+    countdownEl.hidden = false;
+    statusEl.hidden = true;
+    joinBtn.hidden = false;
+    joinBtn.classList.add("is-muted");
+
+    const diff = start.getTime() - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    cdDays.textContent = padCountdown(days);
+    cdHours.textContent = padCountdown(hours);
+    cdMinutes.textContent = padCountdown(minutes);
+    cdSeconds.textContent = padCountdown(seconds);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+}
+
+initWebinarCountdown();
