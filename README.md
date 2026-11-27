@@ -29,3 +29,5 @@ Point **sales.rockae.com** document root to:
 ## Local preview
 
 Open `index.html` in a browser, or serve the folder with any static server.
+
+<!-- Redeploy requested 2026-11-27. -->
